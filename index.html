@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rifa Solidária — Plataforma Completa de Rifas Online</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-card: #1e293b;
+      --bg-soft: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #10b981;
+      --primary-dark: #059669;
+      --accent: #6366f1;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --border: rgba(148, 163, 184, 0.2);
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: linear-gradient(180deg, #0b1120 0%, #0f172a 45%, #111827 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(12px);
+      background: rgba(15, 23, 42, 0.85);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+    }
+    .nav-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #052e16; }
+    .btn-primary:hover { background: #34d399; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-warn { background: var(--warn); color: #1f2937; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-ghost {
+      background: rgba(148, 163, 184, 0.1);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-sm { padding: 6px 11px; font-size: 0.82rem; border-radius: 8px; }
+
+    /* Hero */
+    .hero {
+      padding: 32px 0 18px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      line-height: 1.15;
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+    .muted { color: var(--muted); }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .stat-box {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .stat-label { font-size: 0.76rem; color: var(--muted); }
+    .stat-val { font-size: 1.15rem; font-weight: 800; margin-top: 2px; }
+
+    /* Progress */
+    .progress-wrap { margin-top: 16px; }
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+    }
+    .progress-bar {
+      height: 12px;
+      background: rgba(148, 163, 184, 0.2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    /* Sections */
+    .section { padding: 18px 0; }
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .section-title h2 { font-size: 1.25rem; }
+
+    /* Packages & Controls */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .filter-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .filter-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: transparent;
+    }
+    .input {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      outline: none;
+      width: 100%;
+    }
+    .input:focus { border-color: var(--primary); }
+    .search-inline { width: 220px; max-width: 100%; }
+
+    /* Quota Grid */
+    .quota-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+      gap: 8px;
+      max-height: 440px;
+      overflow-y: auto;
+      padding: 4px 2px;
+    }
+    .quota-btn {
+      border-radius: 9px;
+      padding: 10px 4px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.75);
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+    .quota-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      border-color: var(--primary);
+    }
+    .quota-btn.available { color: var(--text); }
+    .quota-btn.selected {
+      background: var(--primary);
+      color: #052e16;
+      border-color: #34d399;
+    }
+    .quota-btn.reserved {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: rgba(245, 158, 11, 0.55);
+      color: #fcd34d;
+      cursor: not-allowed;
+    }
+    .quota-btn.paid {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+      cursor: not-allowed;
+      text-decoration: line-through;
+    }
+
+    .legend {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    /* Sticky Cart */
+    .cart-bar {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 900px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      z-index: 45;
+    }
+    .cart-bar.show { display: flex; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 560px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+    .modal-lg { max-width: 920px; }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 640px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    th { color: var(--muted); font-weight: 600; }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .badge-paid { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+    .badge-reserved { background: rgba(245, 158, 11, 0.22); color: #fcd34d; }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      top: 74px;
+      right: 16px;
+      background: #111827;
+      border: 1px solid var(--primary);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-8px);
+      transition: all 0.22s ease;
+      z-index: 90;
+    }
+    #toast.show { opacity: 1; transform: translateY(0); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 22px 0 90px;
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="brand-badge">R</div>
+        <div>
+          <div id="siteBrandTitle">Rifa Solidária</div>
+          <div style="font-size: 0.72rem; color: var(--muted); font-weight: 500;">Ação Beneficente • rifa-sol</div>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <button class="btn btn-ghost btn-sm" onclick="openModal('lookupModal')">Meus Números</button>
+        <button class="btn btn-accent btn-sm" onclick="openAdmin()">Painel Admin</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="card">
+        <span class="pill" id="raffleStatusPill">● CAMPANHA ATIVA</span>
+        <h1 id="raffleTitle">Rifa Solidária de Natal — Prêmio Especial</h1>
+        <p class="muted" id="raffleDesc">
+          Participe da nossa ação beneficente! Escolha suas cotas da sorte, finalize via Stripe Checkout ou PIX e acompanhe o sorteio transparente ao vivo.
+        </p>
+
+        <div class="hero-stats">
+          <div class="stat-box">
+            <div class="stat-label">Valor por cota</div>
+            <div class="stat-val" id="statPrice">R$ 10,00</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Data do sorteio</div>
+            <div class="stat-val" id="statDrawDate">25/12/2026</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Cotas disponíveis</div>
+            <div class="stat-val" id="statAvailable">100</div>
+          </div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-head">
+            <span>Progresso de vendas</span>
+            <strong id="progressText">0% (0/100 cotas)</strong>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <h3 style="margin-bottom:8px;">Compra Rápida</h3>
+          <p class="muted" style="font-size:0.86rem; margin-bottom:14px;">
+            Selecione pacotes aleatórios de cotas disponíveis com um clique:
+          </p>
+          <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:8px;">
+            <button class="btn btn-ghost" onclick="selectRandom(1)">+1 Cota</button>
+            <button class="btn btn-ghost" onclick="selectRandom(5)">+5 Cotas</button>
+            <button class="btn btn-ghost" onclick="selectRandom(10)">+10 Cotas</button>
+            <button class="btn btn-ghost" onclick="selectRandom(20)">+20 Cotas</button>
+          </div>
+        </div>
+        <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
+          <div style="font-size:0.8rem; color:var(--muted); margin-bottom:6px;">Formas de pagamento suportadas:</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <span class="badge badge-paid">Stripe Checkout (Cartão)</span>
+            <span class="badge badge-reserved">PIX Imediato</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Winner Banner -->
+    <section class="section" id="winnerBanner" style="display:none;">
+      <div class="card" style="border-color: rgba(16,185,129,0.6); background: rgba(6,78,59,0.35);">
+        <h2 style="margin-bottom:6px;">🎉 Resultado do Sorteio</h2>
+        <p id="winnerDetails"></p>
+      </div>
+    </section>
+
+    <!-- Quota Grid Section -->
+    <section class="section">
+      <div class="card">
+        <div class="section-title">
+          <h2>Escolha suas Cotas</h2>
+          <div style="font-size:0.85rem; color:var(--muted);" id="selectedSummary">Nenhuma cota selecionada</div>
+        </div>
+
+        <div class="controls-row">
+          <div class="filter-group">
+            <button class="btn btn-ghost btn-sm filter-btn active" data-filter="all" onclick="setFilter('all', this)">Todas</button>
+            <button class="btn btn-ghost btn-sm filter-btn" data-filter="available" onclick="setFilter('available', this)">Disponíveis</button>
+            <button class="btn btn-ghost btn-sm filter-btn" data-filter="reserved" onclick="setFilter('reserved', this)">Reservadas</button>
+            <button class="btn btn-ghost btn-sm filter-btn" data-filter="paid" onclick="setFilter('paid', this)">Pagas</button>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <input id="quotaSearch" class="input search-inline" type="text" placeholder="Buscar nº (ex: 07)" oninput="renderGrid()" />
+            <button class="btn btn-ghost btn-sm" onclick="clearSelection()">Limpar</button>
+          </div>
+        </div>
+
+        <div class="legend">
+          <span><span class="dot" style="background:#1e293b; border:1px solid #64748b;"></span>Disponível</span>
+          <span><span class="dot" style="background:#10b981;"></span>Selecionada</span>
+          <span><span class="dot" style="background:#f59e0b;"></span>Reservada</span>
+          <span><span class="dot" style="background:#ef4444;"></span>Paga</span>
+        </div>
+
+        <div class="quota-grid" id="quotaGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Rifa Solidária • Arquivo HTML único com painel administrativo, controle de cotas e checkout Stripe/PIX.
+    </div>
+  </footer>
+
+  <!-- Sticky Cart -->
+  <div class="cart-bar" id="cartBar">
+    <div>
+      <strong id="cartCount">0 cotas</strong> selecionadas
+      <span class="muted">• Total:</span>
+      <strong style="color:#6ee7b7;" id="cartTotal">R$ 0,00</strong>
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button class="btn btn-ghost btn-sm" onclick="clearSelection()">Limpar</button>
+      <button class="btn btn-primary" onclick="openCheckout()">Finalizar Compra</button>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal-backdrop" id="checkoutModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Finalizar Reserva / Pagamento</h3>
+        <button class="btn btn-ghost btn-sm" onclick="closeModal('checkoutModal')">✕</button>
+      </div>
+      <div id="checkoutQuotasPreview" class="muted" style="font-size:0.86rem; margin-bottom:12px;"></div>
+      <form id="checkoutForm" onsubmit="submitOrder(event)">
+        <div class="field">
+          <label>Nome completo *</label>
+          <input class="input" id="buyerName" required placeholder="Ex: João Silva" />
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label>WhatsApp / Telefone *</label>
+            <input class="input" id="buyerPhone" required placeholder="(64) 99999-9999" />
+          </div>
+          <div class="field">
+            <label>E-mail *</label>
+            <input class="input" id="buyerEmail" type="email" required placeholder="voce@email.com" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Forma de pagamento</label>
+          <select class="input" id="paymentMethod" onchange="togglePaymentInfo()">
+            <option value="stripe">Stripe Checkout (Cartão de Crédito/Débito)</option>
+            <option value="pix">PIX (Confirmação pelo Administrador)</option>
+          </select>
+        </div>
+        <div id="stripeInfoBox" class="stat-box" style="margin-bottom:12px; font-size:0.84rem;">
+          <strong>Stripe Checkout:</strong> Ao confirmar, seu pedido será reservado e o link de pagamento Stripe configurado no Painel Admin será aberto (ou simulado em modo de teste).
+        </div>
+        <div id="pixInfoBox" class="stat-box" style="margin-bottom:12px; font-size:0.84rem; display:none;">
+          <strong>PIX:</strong> Chave PIX: <code id="pixKeyDisplay">não configurada</code>. Após transferir, aguarde a baixa pelo administrador.
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Confirmar e Pagar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Lookup Modal -->
+  <div class="modal-backdrop" id="lookupModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Consultar Meus Números</h3>
+        <button class="btn btn-ghost btn-sm" onclick="closeModal('lookupModal')">✕</button>
+      </div>
+      <div class="field" style="display:flex; gap:8px;">
+        <input class="input" id="lookupInput" placeholder="Digite seu e-mail ou telefone" />
+        <button class="btn btn-primary" onclick="lookupTickets()">Buscar</button>
+      </div>
+      <div id="lookupResults" style="font-size:0.88rem; margin-top:10px;"></div>
+    </div>
+  </div>
+
+  <!-- Admin Modal -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal modal-lg">
+      <div class="modal-head">
+        <h3>Painel Administrativo</h3>
+        <button class="btn btn-ghost btn-sm" onclick="closeModal('adminModal')">✕</button>
+      </div>
+
+      <div id="adminLoginBox">
+        <p class="muted" style="font-size:0.88rem; margin-bottom:12px;">
+          Digite a senha administrativa (padrão inicial: <code>admin123</code>).
+        </p>
+        <div style="display:flex; gap:8px;">
+          <input type="password" class="input" id="adminPassInput" placeholder="Senha do admin" />
+          <button class="btn btn-accent" onclick="loginAdmin()">Entrar</button>
+        </div>
+      </div>
+
+      <div id="adminPanelContent" style="display:none;">
+        <div class="tabs">
+          <button class="btn btn-ghost btn-sm filter-btn active" onclick="switchAdminTab('tabOrders', this)">Pedidos</button>
+          <button class="btn btn-ghost btn-sm filter-btn" onclick="switchAdminTab('tabConfig', this)">Configurações & Stripe</button>
+          <button class="btn btn-ghost btn-sm filter-btn" onclick="switchAdminTab('tabDraw', this)">Sorteio</button>
+        </div>
+
+        <!-- Orders Tab -->
+        <div id="tabOrders" class="tab-pane active">
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+            <button class="btn btn-ghost btn-sm" onclick="exportCSV()">Exportar CSV</button>
+            <button class="btn btn-danger btn-sm" onclick="resetDemoData()">Zerar Todos os Pedidos</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Comprador</th>
+                  <th>Contato</th>
+                  <th>Cotas</th>
+                  <th>Total</th>
+                  <th>Método</th>
+                  <th>Status</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="adminOrdersBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Config Tab -->
+        <div id="tabConfig" class="tab-pane">
+          <form onsubmit="saveConfig(event)">
+            <div class="form-grid">
+              <div class="field">
+                <label>Título da Rifa</label>
+                <input class="input" id="cfgTitle" required />
+              </div>
+              <div class="field">
+                <label>Data do Sorteio</label>
+                <input class="input" id="cfgDrawDate" type="date" required />
+              </div>
+              <div class="field">
+                <label>Valor por cota (R$)</label>
+                <input class="input" id="cfgPrice" type="number" step="0.01" min="0.5" required />
+              </div>
+              <div class="field">
+                <label>Total de cotas</label>
+                <input class="input" id="cfgTotalQuotas" type="number" min="10" max="2000" required />
+              </div>
+              <div class="field">
+                <label>Stripe Publishable Key (pk_test_...)</label>
+                <input class="input" id="cfgStripeKey" placeholder="pk_test_..." />
+              </div>
+              <div class="field">
+                <label>Stripe Payment Link (opcional)</label>
+                <input class="input" id="cfgStripeLink" placeholder="https://buy.stripe.com/..." />
+              </div>
+              <div class="field">
+                <label>Chave PIX</label>
+                <input class="input" id="cfgPixKey" placeholder="E-mail, CPF ou chave aleatória" />
+              </div>
+              <div class="field">
+                <label>Nova senha Admin</label>
+                <input class="input" id="cfgAdminPass" placeholder="admin123" />
+              </div>
+            </div>
+            <div class="field">
+              <label>Descrição da campanha</label>
+              <textarea class="input" id="cfgDesc" rows="2"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Salvar Configurações</button>
+          </form>
+        </div>
+
+        <!-- Draw Tab -->
+        <div id="tabDraw" class="tab-pane">
+          <p class="muted" style="font-size:0.88rem; margin-bottom:12px;">
+            O sorteio seleciona aleatoriamente uma cota com status <strong>PAGA</strong>.
+          </p>
+          <button class="btn btn-warn" onclick="runDraw()">Realizar Sorteio Agora</button>
+          <button class="btn btn-ghost btn-sm" onclick="clearWinner()" style="margin-left:8px;">Limpar Resultado</button>
+          <div id="drawResultBox" style="margin-top:14px; font-size:0.95rem;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'rifa_solidaria_state_v2';
+
+    const DEFAULT_STATE = {
+      config: {
+        title: 'Rifa Solidária de Natal — Prêmio Especial',
+        description: 'Participe da nossa ação beneficente! Escolha suas cotas da sorte, finalize via Stripe Checkout ou PIX e acompanhe o sorteio transparente ao vivo.',
+        drawDate: '2026-12-25',
+        price: 10.0,
+        totalQuotas: 100,
+        stripePublishableKey: '',
+        stripePaymentLink: '',
+        pixKey: 'rifa-solidaria@exemplo.com.br',
+        adminPass: 'admin123'
+      },
+      orders: [],
+      winner: null
+    };
+
+    let state = loadState();
+    let selectedQuotas = new Set();
+    let currentFilter = 'all';
+    let adminAuthenticated = false;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(raw);
+        return {
+          config: Object.assign({}, DEFAULT_STATE.config, parsed.config || {}),
+          orders: Array.isArray(parsed.orders) ? parsed.orders : [],
+          winner: parsed.winner || null
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function formatBRL(v) {
+      return Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function formatDateBR(iso) {
+      if (!iso || !iso.includes('-')) return iso || '-';
+      const [y, m, d] = iso.split('-');
+      return d + '/' + m + '/' + y;
+    }
+
+    function padQuota(n) {
+      const len = Math.max(2, String(state.config.totalQuotas - 1).length);
+      return String(n).padStart(len, '0');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 3000);
+    }
+
+    function getQuotaStatusMap() {
+      const map = new Map();
+      for (const order of state.orders) {
+        for (const q of order.quotas) {
+          map.set(Number(q), order.status);
+        }
+      }
+      return map;
+    }
+
+    function renderAll() {
+      const cfg = state.config;
+      document.getElementById('raffleTitle').textContent = cfg.title;
+      document.getElementById('raffleDesc').textContent = cfg.description;
+      document.getElementById('statPrice').textContent = formatBRL(cfg.price);
+      document.getElementById('statDrawDate').textContent = formatDateBR(cfg.drawDate);
+      document.getElementById('pixKeyDisplay').textContent = cfg.pixKey || 'não configurada';
+
+      const statusMap = getQuotaStatusMap();
+      let sold = 0;
+      for (let i = 0; i < cfg.totalQuotas; i++) {
+        if (statusMap.has(i)) sold++;
+      }
+      const available = Math.max(0, cfg.totalQuotas - sold);
+      const pct = cfg.totalQuotas > 0 ? Math.round((sold / cfg.totalQuotas) * 100) : 0;
+
+      document.getElementById('statAvailable').textContent = String(available);
+      document.getElementById('progressText').textContent = pct + '% (' + sold + '/' + cfg.totalQuotas + ' cotas)';
+      document.getElementById('progressFill').style.width = pct + '%';
+
+      const banner = document.getElementById('winnerBanner');
+      if (state.winner) {
+        banner.style.display = 'block';
+        document.getElementById('winnerDetails').textContent =
+          'Cota sorteada: #' + padQuota(state.winner.quota) +
+          ' — Ganhador(a): ' + state.winner.name +
+          ' (Pedido ' + state.winner.orderId + ' em ' + state.winner.drawnAt + ')';
+        document.getElementById('raffleStatusPill').textContent = '● SORTEIO CONCLUÍDO';
+      } else {
+        banner.style.display = 'none';
+        document.getElementById('raffleStatusPill').textContent = '● CAMPANHA ATIVA';
+      }
+
+      renderGrid();
+      renderCart();
+      if (adminAuthenticated) renderAdminOrders();
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById('quotaGrid');
+      const statusMap = getQuotaStatusMap();
+      const search = (document.getElementById('quotaSearch').value || '').trim();
+      const frag = document.createDocumentFragment();
+
+      for (let i = 0; i < state.config.totalQuotas; i++) {
+        const label = padQuota(i);
+        if (search && !label.includes(search) && String(i) !== search) continue;
+
+        const st = statusMap.get(i) || 'available';
+        if (currentFilter !== 'all' && st !== currentFilter) continue;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = label;
+        btn.className = 'quota-btn ' + (selectedQuotas.has(i) ? 'selected' : st);
+        if (st === 'reserved' || st === 'paid') {
+          btn.disabled = true;
+        } else {
+          btn.onclick = () => toggleQuota(i);
+        }
+        frag.appendChild(btn);
+      }
+
+      grid.innerHTML = '';
+      grid.appendChild(frag);
+    }
+
+    function toggleQuota(num) {
+      if (selectedQuotas.has(num)) {
+        selectedQuotas.delete(num);
+      } else {
+        selectedQuotas.add(num);
+      }
+      renderGrid();
+      renderCart();
+    }
+
+    function selectRandom(qty) {
+      const statusMap = getQuotaStatusMap();
+      const pool = [];
+      for (let i = 0; i < state.config.totalQuotas; i++) {
+        if (!statusMap.has(i) && !selectedQuotas.has(i)) pool.push(i);
+      }
+      if (pool.length === 0) {
+        showToast('Não há mais cotas disponíveis.');
+        return;
+      }
+      const take = Math.min(qty, pool.length);
+      for (let i = 0; i < take; i++) {
+        const idx = Math.floor(Math.random() * pool.length);
+        selectedQuotas.add(pool.splice(idx, 1)[0]);
+      }
+      renderGrid();
+      renderCart();
+      showToast(take + ' cota(s) aleatória(s) selecionada(s).');
+    }
+
+    function clearSelection() {
+      selectedQuotas.clear();
+      renderGrid();
+      renderCart();
+    }
+
+    function setFilter(filter, btn) {
+      currentFilter = filter;
+      document.querySelectorAll('.controls-row .filter-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderGrid();
+    }
+
+    function renderCart() {
+      const count = selectedQuotas.size;
+      const total = count * state.config.price;
+      const bar = document.getElementById('cartBar');
+      document.getElementById('cartCount').textContent = count + (count === 1 ? ' cota' : ' cotas');
+      document.getElementById('cartTotal').textContent = formatBRL(total);
+      document.getElementById('selectedSummary').textContent =
+        count > 0 ? count + ' cota(s) selecionada(s) • ' + formatBRL(total) : 'Nenhuma cota selecionada';
+      bar.classList.toggle('show', count > 0);
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('show');
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('show');
+    }
+
+    function openCheckout() {
+      if (selectedQuotas.size === 0) return;
+      const arr = Array.from(selectedQuotas).sort((a, b) => a - b);
+      document.getElementById('checkoutQuotasPreview').textContent =
+        'Cotas: ' + arr.map(padQuota).join(', ') +
+        ' • Total: ' + formatBRL(arr.length * state.config.price);
+      togglePaymentInfo();
+      openModal('checkoutModal');
+    }
+
+    function togglePaymentInfo() {
+      const method = document.getElementById('paymentMethod').value;
+      document.getElementById('stripeInfoBox').style.display = method === 'stripe' ? 'block' : 'none';
+      document.getElementById('pixInfoBox').style.display = method === 'pix' ? 'block' : 'none';
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      const name = document.getElementById('buyerName').value.trim();
+      const phone = document.getElementById('buyerPhone').value.trim();
+      const email = document.getElementById('buyerEmail').value.trim();
+      const method = document.getElementById('paymentMethod').value;
+      const quotas = Array.from(selectedQuotas).sort((a, b) => a - b);
+      if (quotas.length === 0) return;
+
+      const orderId = 'ORD-' + Math.random().toString(36).slice(2, 8).toUpperCase();
+      const order = {
+        id: orderId,
+        name,
+        phone,
+        email,
+        quotas,
+        total: quotas.length * state.config.price,
+        method,
+        status: 'reserved',
+        createdAt: new Date().toLocaleString('pt-BR')
+      };
+
+      state.orders.unshift(order);
+      saveState();
+      selectedQuotas.clear();
+      closeModal('checkoutModal');
+      document.getElementById('checkoutForm').reset();
+      renderAll();
+
+      if (method === 'stripe' && state.config.stripePaymentLink) {
+        window.open(state.config.stripePaymentLink, '_blank', 'noopener,noreferrer');
+        showToast('Pedido ' + orderId + ' reservado! Abrindo Stripe Checkout...');
+      } else {
+        showToast('Pedido ' + orderId + ' reservado com sucesso!');
+      }
+    }
+
+    function lookupTickets() {
+      const q = (document.getElementById('lookupInput').value || '').trim().toLowerCase();
+      const out = document.getElementById('lookupResults');
+      if (!q) { out.innerHTML = '<span class="muted">Informe um e-mail ou telefone.</span>'; return; }
+      const matches = state.orders.filter(o =>
+        o.email.toLowerCase().includes(q) ||
+        o.phone.toLowerCase().includes(q) ||
+        o.id.toLowerCase() === q
+      );
+      if (matches.length === 0) {
+        out.innerHTML = '<span class="muted">Nenhum pedido encontrado para "' + q + '".</span>';
+        return;
+      }
+      out.innerHTML = matches.map(o =>
+        '<div class="stat-box" style="margin-bottom:8px;">' +
+        '<div><strong>' + o.id + '</strong> • ' + o.name + ' <span class="badge ' + (o.status === 'paid' ? 'badge-paid' : 'badge-reserved') + '">' + (o.status === 'paid' ? 'PAGO' : 'RESERVADO') + '</span></div>' +
+        '<div class="muted">Cotas: ' + o.quotas.map(padQuota).join(', ') + ' • ' + formatBRL(o.total) + '</div>' +
+        '</div>'
+      ).join('');
+    }
+
+    function openAdmin() {
+      openModal('adminModal');
+      if (adminAuthenticated) {
+        loadConfigForm();
+        renderAdminOrders();
+      }
+    }
+
+    function loginAdmin() {
+      const pass = document.getElementById('adminPassInput').value;
+      if (pass === state.config.adminPass) {
+        adminAuthenticated = true;
+        document.getElementById('adminLoginBox').style.display = 'none';
+        document.getElementById('adminPanelContent').style.display = 'block';
+        loadConfigForm();
+        renderAdminOrders();
+        showToast('Acesso administrativo liberado.');
+      } else {
+        showToast('Senha incorreta.');
+      }
+    }
+
+    function switchAdminTab(tabId, btn) {
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      document.querySelectorAll('.tabs .filter-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    function loadConfigForm() {
+      const c = state.config;
+      document.getElementById('cfgTitle').value = c.title;
+      document.getElementById('cfgDrawDate').value = c.drawDate;
+      document.getElementById('cfgPrice').value = c.price;
+      document.getElementById('cfgTotalQuotas').value = c.totalQuotas;
+      document.getElementById('cfgStripeKey').value = c.stripePublishableKey || '';
+      document.getElementById('cfgStripeLink').value = c.stripePaymentLink || '';
+      document.getElementById('cfgPixKey').value = c.pixKey || '';
+      document.getElementById('cfgAdminPass').value = c.adminPass || 'admin123';
+      document.getElementById('cfgDesc').value = c.description || '';
+    }
+
+    function saveConfig(e) {
+      e.preventDefault();
+      state.config = {
+        title: document.getElementById('cfgTitle').value.trim(),
+        drawDate: document.getElementById('cfgDrawDate').value,
+        price: Number(document.getElementById('cfgPrice').value) || 10,
+        totalQuotas: Number(document.getElementById('cfgTotalQuotas').value) || 100,
+        stripePublishableKey: document.getElementById('cfgStripeKey').value.trim(),
+        stripePaymentLink: document.getElementById('cfgStripeLink').value.trim(),
+        pixKey: document.getElementById('cfgPixKey').value.trim(),
+        adminPass: document.getElementById('cfgAdminPass').value.trim() || 'admin123',
+        description: document.getElementById('cfgDesc').value.trim()
+      };
+      saveState();
+      renderAll();
+      showToast('Configurações salvas!');
+    }
+
+    function renderAdminOrders() {
+      const tbody = document.getElementById('adminOrdersBody');
+      if (state.orders.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" class="muted">Nenhum pedido registrado ainda.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = state.orders.map(o =>
+        '<tr>' +
+        '<td>' + o.id + '</td>' +
+        '<td>' + o.name + '</td>' +
+        '<td>' + o.phone + '</td>' +
+        '<td>' + o.quotas.map(padQuota).join(', ') + '</td>' +
+        '<td>' + formatBRL(o.total) + '</td>' +
+        '<td>' + o.method.toUpperCase() + '</td>' +
+        '<td><span class="badge ' + (o.status === 'paid' ? 'badge-paid' : 'badge-reserved') + '">' + (o.status === 'paid' ? 'PAGO' : 'RESERVADO') + '</span></td>' +
+        '<td>' +
+          (o.status !== 'paid' ? '<button class="btn btn-primary btn-sm" onclick="markPaid('' + o.id + '')">Aprovar</button> ' : '') +
+          '<button class="btn btn-danger btn-sm" onclick="deleteOrder('' + o.id + '')">Excluir</button>' +
+        '</td>' +
+        '</tr>'
+      ).join('');
+    }
+
+    function markPaid(id) {
+      const order = state.orders.find(o => o.id === id);
+      if (!order) return;
+      order.status = 'paid';
+      saveState();
+      renderAll();
+      showToast('Pedido ' + id + ' marcado como PAGO.');
+    }
+
+    function deleteOrder(id) {
+      state.orders = state.orders.filter(o => o.id !== id);
+      saveState();
+      renderAll();
+      showToast('Pedido ' + id + ' removido e cotas liberadas.');
+    }
+
+    function resetDemoData() {
+      state.orders = [];
+      state.winner = null;
+      saveState();
+      renderAll();
+      showToast('Todos os pedidos foram removidos.');
+    }
+
+    function exportCSV() {
+      const rows = [['ID', 'Nome', 'Telefone', 'Email', 'Cotas', 'Total', 'Metodo', 'Status', 'Data']];
+      for (const o of state.orders) {
+        rows.push([
+          o.id,
+          '"' + o.name.replace(/"/g, '""') + '"',
+          o.phone,
+          o.email,
+          '"' + o.quotas.map(padQuota).join(' ') + '"',
+          o.total.toFixed(2),
+          o.method,
+          o.status,
+          '"' + o.createdAt + '"'
+        ]);
+      }
+      const csv = rows.map(r => r.join(',')).join('
+');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'pedidos-rifa.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function runDraw() {
+      const paidPool = [];
+      for (const o of state.orders) {
+        if (o.status === 'paid') {
+          for (const q of o.quotas) {
+            paidPool.push({ quota: q, name: o.name, orderId: o.id });
+          }
+        }
+      }
+      const box = document.getElementById('drawResultBox');
+      if (paidPool.length === 0) {
+        box.innerHTML = '<span style="color:#fcd34d;">Nenhuma cota paga disponível para o sorteio.</span>';
+        return;
+      }
+      const pick = paidPool[Math.floor(Math.random() * paidPool.length)];
+      state.winner = {
+        quota: pick.quota,
+        name: pick.name,
+        orderId: pick.orderId,
+        drawnAt: new Date().toLocaleString('pt-BR')
+      };
+      saveState();
+      renderAll();
+      box.innerHTML = '<div class="stat-box" style="border-color:var(--primary);">🎉 <strong>Cota #' + padQuota(pick.quota) + '</strong> — Ganhador(a): <strong>' + pick.name + '</strong> (' + pick.orderId + ')</div>';
+    }
+
+    function clearWinner() {
+      state.winner = null;
+      saveState();
+      renderAll();
+      document.getElementById('drawResultBox').innerHTML = '';
+      showToast('Resultado do sorteio limpo.');
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
